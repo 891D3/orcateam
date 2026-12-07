@@ -1,0 +1,18 @@
+[Unit]
+Description=OrcaTeam internal project board
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/orcateam
+EnvironmentFile=%h/workspace/orcateam/.env
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=%h/workspace/orcateam
+
+[Install]
+WantedBy=default.target

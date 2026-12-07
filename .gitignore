@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+dist-server/
+*.tsbuildinfo
 .env
 .env.*
 !.env.example

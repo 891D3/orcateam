@@ -14,6 +14,6 @@ Self-hosted internal multi-project board. The approved V1 business project is Se
 - PostgreSQL is the source of truth after an explicitly confirmed Markdown import. `global-board.md` remains a read-only snapshot/export and rollback source.
 - Orca item reads use the fixed allowlist `项目经理`, `产品经理`, `开发经理`, `QA 经理` and the documented local CLI only.
 - GitHub data in V1 is a clearly labeled mock provider; there is no live GitHub connection.
-- No login is configured. Clients on the permitted network can view and edit the board; changes are audited with request metadata.
+- No login is configured. Reads are available to clients that can reach the internal/VPN interface. Writes are default-denied until an explicit client CIDR ACL is configured; import cutover and rollback use a separate admin CIDR ACL. Changes are audited with request metadata, without inventing an authenticated actor.
 
-See the implementation and operations documentation for startup, health checks, backup, restore, and service setup.
+See [operations](docs/operations.md) for startup, health checks, backup, restore, and the disabled systemd user service.
